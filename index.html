@@ -1,0 +1,48 @@
+<link rel="stylesheet" href="style.css">
+<!DOCTYPE html>
+<html>
+    <head>
+        <title >Guess the Number Game</title>
+    </head>
+
+    <body>
+        <center>
+        <div class="top">
+            <h1 >Guess the Number Game</h1>
+            
+        </div>
+        <input  id="guessnumber" style="padding: 20px; " placeholder='vim..' >
+        <button onclick="check()" style="padding: 7px;" cursor: pointer;>Check</button>
+        
+        <h2 id="result">You are winner/Looser</h2>
+        <h3 id="score">Score:10</h3>
+        </center>
+        
+        <script>
+            var guessnumber=document.getElementById('guessnumber')
+            var result=document.getElementById('result')
+            var score=document.getElementById('score')
+            var randomnumber=Math.floor(Math.random()*10)+1
+            var totalscore=10
+            function check()
+            {
+                var enternumber=guessnumber.value
+                if(randomnumber == enternumber)
+                {
+                     result.textContent='Winner'
+                     totalscore=totalscore+1
+                     score.textContent='Score:'+totalscore
+                     alert('You Win......' )
+                }
+                else{
+                    totalscore=totalscore-1
+                    score.textContent='Score:'+totalscore
+                    result.textContent=' You are Looser'
+                }
+            }
+         </script>
+
+    </body>
+    
+    
+</html>
